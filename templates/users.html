@@ -1,0 +1,5 @@
+{% extends "base.html" %}{% block body %}
+<h1>کاربران</h1>
+<div class="tbl"><table><tr><th>نام کاربری</th><th>ایمیل</th><th>تلفن</th><th>نقش</th><th>عضویت</th><th>امانت باز</th></tr>
+{% for u in users %}<tr><td>{{ u.username }}</td><td dir="ltr">{{ u.email }}</td><td dir="ltr">{{ u.phone }}</td>
+<td>{{ 'کتابدار' if u.role=='admin' else 'عضو' }}</td><td>{{ u.joined }}</td><td>{{ u.open_loans }}</td></tr>{% endfor %}</table></div>{% endblock %}

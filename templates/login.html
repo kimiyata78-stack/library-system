@@ -1,0 +1,6 @@
+{% extends "base.html" %}{% block body %}
+<h1>ورود</h1>
+<form method="post" style="max-width:380px">
+<label>نام کاربری<input name="username" dir="ltr" required autofocus></label>
+<label>رمز عبور<input name="password" type="password" dir="ltr" required></label>
+<button>ورود</button> <a href="{{ url_for('signup') }}" style="margin-inline-start:12px">حساب ندارید؟ ثبت‌نام</a></form>{% endblock %}

@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block body %}
+<h1 style="text-align:center">به کتابخانه خوش آمدید</h1>
+<p style="text-align:center;color:var(--muted)">یکی از روش‌های ورود را انتخاب کنید.</p>
+<div class="opts">
+<a class="btn" href="{{ url_for('login') }}">ورود با نام کاربری و رمز عبور</a>
+<a class="btn ghost" style="background:transparent;color:var(--accent)" href="{{ url_for('signup') }}">ثبت‌نام</a>
+<form method="post" action="{{ url_for('guest') }}"><button class="ghost">ورود به عنوان مهمان</button></form>
+<small style="color:var(--muted);text-align:center">مهمان‌ها می‌توانند کتاب‌ها را ببینند، اما نمی‌توانند امانت بگیرند.</small>
+</div>{% endblock %}

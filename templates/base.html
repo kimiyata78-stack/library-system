@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>کتابخانه</title>
+<link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600;800&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#fff;--ink:#0f172a;--muted:#64748b;--line:#e2e8f0;--accent:#0f766e;--bad:#b91c1c;--ok:#15803d;--soft:#f1f5f9}
+@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--ink:#e6edf3;--muted:#94a3b8;--line:#243242;--accent:#2dd4bf;--bad:#f87171;--ok:#4ade80;--soft:#17212d}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.7 Vazirmatn,Tahoma,sans-serif}
+header{background:#0f766e;color:#fff;padding:14px 28px;display:flex;gap:20px;align-items:center;flex-wrap:wrap}
+header b{font-size:22px;font-weight:800}header b a{color:#fff;text-decoration:none}
+header form.s{flex:1 1 260px;display:flex}header form.s input{flex:1;border:0;color:#0f172a;background:#fff}
+nav{display:flex;gap:16px;align-items:center}nav a,nav span{color:#fff;text-decoration:none;opacity:.92}nav form{display:inline}
+nav button{background:#fff;color:#0f766e;border:0;padding:6px 14px}
+main{max-width:1140px;margin:0 auto;padding:24px 20px}
+h1{font-size:24px;font-weight:800;margin:0 0 16px}
+.flash{padding:10px 14px;border:1px solid var(--accent);border-radius:8px;margin-bottom:16px;background:var(--soft)}
+input,select,button{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:transparent;color:inherit}
+button,.btn{background:var(--accent);color:#fff;border-color:var(--accent);cursor:pointer;text-decoration:none;display:inline-block}
+.btn.ghost,button.ghost{background:transparent;color:var(--accent)}
+form.row{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:20px}form.row>*{flex:1 1 160px}
+.tbl{overflow-x:auto}table{width:100%;border-collapse:collapse}
+th,td{text-align:start;padding:10px 8px;border-bottom:1px solid var(--line);white-space:nowrap}
+th{color:var(--muted);font-weight:600}.late{color:var(--bad)}.ok{color:var(--ok)}
+label{display:block;margin-bottom:12px}label input{width:100%}
+.opts{display:grid;gap:12px;max-width:420px;margin:24px auto}.opts form,.opts a,.opts button{width:100%;text-align:center}
+.shop{display:flex;gap:32px;align-items:flex-start}aside{width:210px;flex:none;display:flex;flex-direction:column;gap:6px}
+aside h3{margin:10px 0 4px;font-size:16px}aside a{color:var(--ink);text-decoration:none;padding:4px 10px;border-radius:8px;display:flex;justify-content:space-between;font-size:14px}
+aside a:hover{background:var(--soft)}aside a.on{background:var(--accent);color:#fff}aside small{opacity:.7}
+.grid{flex:1;display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:18px}
+.card{display:flex;flex-direction:column;gap:3px;font-size:14px}.cover{height:130px;border-radius:12px;color:#fff;font-weight:800;font-size:17px;line-height:1.5;padding:12px;display:flex;align-items:flex-end}
+.card b{font-size:15px}.card span{color:var(--muted)}.card form{margin-top:6px}.card button,.card .btn{width:100%;text-align:center;padding:6px}
+.pg{display:flex;gap:6px;flex-wrap:wrap;margin-top:24px}.pg a{padding:4px 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink);text-decoration:none}.pg a.on{background:var(--accent);color:#fff;border-color:var(--accent)}
+@media(max-width:760px){.shop{flex-direction:column}aside{width:100%;flex-direction:row;flex-wrap:wrap}aside h3{width:100%}}
+</style></head>
+<body>
+<header><b><a href="{{ url_for('index') }}">کتابخانه</a></b>
+{% if user or is_guest %}<form class="s" action="{{ url_for('index') }}"><input name="q" value="{{ request.args.get('q','') }}" placeholder="جستجوی کتاب، نویسنده یا شابک…"></form>{% endif %}
+<nav>{% if user or is_guest %}<a href="{{ url_for('index') }}">کتاب‌ها</a>{% endif %}
+{% if user %}<a href="{{ url_for('loans') }}">{{ 'همه‌ی امانت‌ها' if user.role=='admin' else 'امانت‌های من' }}</a>
+{% if user.role=='admin' %}<a href="{{ url_for('add_book') }}">افزودن کتاب</a><a href="{{ url_for('users') }}">کاربران</a>{% endif %}
+<form method="post" action="{{ url_for('logout') }}" style="display:inline"><button class="ghost" style="margin-inline-start:16px">خروج ({{ user.username }})</button></form>
+{% elif is_guest %}<span style="margin-inline-start:16px;color:var(--muted)">مهمان</span><a href="{{ url_for('login') }}">ورود</a><a href="{{ url_for('signup') }}">ثبت‌نام</a>{% endif %}</nav></header>
+<main>{% for m in get_flashed_messages() %}<div class="flash">{{ m }}</div>{% endfor %}
+{% block body %}{% endblock %}</main></body></html>

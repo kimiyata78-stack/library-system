@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>ثبت‌نام</h1>
+<form method="post" style="max-width:380px">
+<label>نام کاربری<input name="username" dir="ltr" required></label>
+<label>رمز عبور (حداقل ۶ کاراکتر)<input name="password" type="password" dir="ltr" required></label>
+<label>شماره همراه<input name="phone" dir="ltr" placeholder="09123456789" required></label>
+<label>ایمیل<input name="email" type="email" dir="ltr" required></label>
+<button>ساخت حساب</button> <a href="{{ url_for('login') }}" style="margin-inline-start:12px">حساب دارید؟ ورود</a></form>{% endblock %}

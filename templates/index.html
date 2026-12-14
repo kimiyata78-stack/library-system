@@ -1,0 +1,18 @@
+{% extends "base.html" %}{% block body %}
+{% set pal = ['#0f766e','#1d4ed8','#be185d','#b45309','#6d28d9','#475569','#b91c1c','#15803d'] %}
+<div class="shop">
+<aside><h3>دسته‌بندی</h3>
+<a href="{{ url_for('index', q=q, free='1' if free else None) }}" class="{{ '' if cat else 'on' }}">همه‌ی کتاب‌ها</a>
+{% for c in cats %}<a href="{{ url_for('index', q=q, cat=c.id, free='1' if free else None) }}" class="{{ 'on' if cat==c.id else '' }}">{{ c.name }}<small>{{ c.n }}</small></a>{% endfor %}
+<h3>وضعیت</h3>
+<a href="{{ url_for('index', q=q, cat=cat, free=None if free else '1') }}" class="{{ 'on' if free else '' }}">فقط کتاب‌های موجود</a></aside>
+<section style="flex:1;min-width:0"><h1>{{ total }} کتاب{% if q %} برای «{{ q }}»{% endif %}</h1>
+<div class="grid">
+{% for b in books %}<div class="card"><div class="cover" style="background:{{ pal[b.id % 8] }}">{{ b.title }}</div>
+<b>{{ b.title }}</b><span>{{ b.author or '—' }}</span><small class="{{ 'ok' if b.free else 'late' }}">{{ (b.free ~ ' نسخه موجود') if b.free else 'امانت رفته' }}</small>
+{% if not b.free %}<span class="btn ghost" style="opacity:.5;border:1px solid var(--line)">ناموجود</span>
+{% elif user %}<form method="post" action="{{ url_for('loans') }}"><input type="hidden" name="book_id" value="{{ b.id }}"><button>امانت بگیر</button></form>
+{% else %}<a class="btn ghost" style="border:1px solid var(--accent)" href="{{ url_for('login') }}">برای امانت وارد شوید</a>{% endif %}</div>
+{% else %}<p>کتابی پیدا نشد. عبارت دیگری را جستجو کنید یا فیلترها را بردارید.</p>{% endfor %}</div>
+{% if pages > 1 %}<div class="pg">{% for n in range(1, pages + 1) %}<a class="{{ 'on' if n==page else '' }}" href="{{ url_for('index', q=q, cat=cat, free='1' if free else None, page=n) }}">{{ n }}</a>{% endfor %}</div>{% endif %}
+</section></div>{% endblock %}

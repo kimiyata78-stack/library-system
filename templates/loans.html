@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block body %}
+<h1>{{ 'همه‌ی امانت‌ها' if admin else 'امانت‌های من' }}</h1>
+<div class="tbl"><table><tr><th>کتاب</th>{% if admin %}<th>عضو</th>{% endif %}<th>تاریخ امانت</th><th>سررسید</th><th>وضعیت</th><th></th></tr>
+{% for l in loans %}<tr><td>{{ l.title }}</td>{% if admin %}<td>{{ l.member }}</td>{% endif %}<td>{{ l.loan_date }}</td><td>{{ l.due_date }}</td>
+<td>{% if l.return_date %}بازگردانده شد{% if l.fine %} · <span class="late">جریمه {{ '{:,}'.format(l.fine) }} تومان</span>{% endif %}
+{% elif l.due_date < today %}<span class="late">دیرکرد</span>{% else %}<span class="ok">در امانت</span>{% endif %}</td>
+<td>{% if not l.return_date %}<form method="post" action="{{ url_for('return_loan', loan_id=l.id) }}"><button class="ghost">بازگشت</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">هنوز امانتی ندارید. از صفحه‌ی «کتاب‌ها» یک کتاب امانت بگیرید.</td></tr>{% endfor %}</table></div>{% endblock %}

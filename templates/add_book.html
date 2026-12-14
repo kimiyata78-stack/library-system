@@ -1,0 +1,12 @@
+{% extends "base.html" %}{% block body %}
+<h1>افزودن کتاب</h1>
+<form method="post" style="max-width:480px">
+<label>عنوان<input name="title" required></label>
+<label>نویسنده<input name="author"></label>
+<label>دسته‌بندی<input name="category"></label>
+<label>شابک (ISBN)<input name="isbn" dir="ltr"></label>
+<label>ناشر<input name="publisher"></label>
+<label>سال انتشار<input name="year" type="number"></label>
+<label>تعداد نسخه<input name="copies" type="number" min="1" value="1"></label>
+<label>قفسه<input name="shelf" dir="ltr"></label>
+<button>ذخیره کتاب</button></form>{% endblock %}
